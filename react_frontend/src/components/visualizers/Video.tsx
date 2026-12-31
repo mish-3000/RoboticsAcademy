@@ -120,6 +120,9 @@ const Video = () => {
     if (videoRef.current) {
       setDuration(videoRef.current.duration);
       videoRef.current.muted = true; // Mute by default
+      setIsMuted(true);
+      setPlaybackSpeed(1);
+      videoRef.current.volume = volume;
     }
   };
 
@@ -138,6 +141,7 @@ const Video = () => {
     setVolume(newVolume);
     if (videoRef.current) {
       videoRef.current.volume = newVolume;
+      videoRef.current.muted = newVolume === 0;
     }
     setIsMuted(newVolume === 0);
   };
